@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Overtone</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>OvertoneMatcher</h2>
+
+<form method="post" action="/harmonics">
+    <label>Frequência (Hz):</label>
+    <input type="number" step="any" name="frequency" required>
+    <button type="submit">Go</button>
+</form>
+
+<div th:if="${harmonics != null}">
+    <h3 th:text="'Frequência base: ' + ${frequency} + ' Hz'"></h3>
+
+    <canvas id="chart" width="600" height="300"></canvas>
+</div>
+
+<script th:if="${harmonics != null}" th:inline="javascript">
+    let harmonics = [[${harmonics}]];
+
+    let labels = harmonics.map((_, i) => "H" + (i + 1));
+
+    new Chart(document.getElementById('chart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Frequência (Hz)',
+                data: harmonics
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>
